@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Ausschließlich lokale Labordaten und Schlüssel
+var/*
+!var/.gitkeep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.pem
+*.key
+*.crt
+*.p12
+
+.DS_Store
+*.log

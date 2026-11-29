@@ -1,0 +1,25 @@
+{
+	admin off
+	auto_https disable_redirects
+	persist_config off
+}
+
+https://swds.test {
+	bind {{LAB_IP}} 127.0.0.1
+	tls "{{LAB_CERT_FILE}}" "{{LAB_KEY_FILE}}"
+
+	@passkey_setup path /lab/passkey/setup /api/lab/passkey/*
+	handle @passkey_setup {
+		reverse_proxy 127.0.0.1:4100
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:4200
+	}
+}
+
+https://swds-login.test {
+	bind {{LAB_IP}}
+	tls "{{LAB_CERT_FILE}}" "{{LAB_KEY_FILE}}"
+	reverse_proxy 127.0.0.1:4300
+}

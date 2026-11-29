@@ -1,0 +1,10 @@
+@import "./swds-login.css";
+
+.auth-panel {
+  border-top-color: var(--color-brand);
+}
+
+.status[data-state="error"] {
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--color-error);
+}
